@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2027-01-01T17:09:22+09:00",
+  "collectedAt": "2027-01-01T17:15:38+09:00",
   "news": [
     {
       "title": "안산시, 미취업 청년 20명 드론 1종 자격취득 지원… 민·관·학 취업 연계",
@@ -37,13 +37,6 @@
       "press": 1
     },
     {
-      "title": "영암군, 드론·3차원 기술로 농어촌 교실 깨웠다...글로컬 인공지능(AI) 교육 성과 공유",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE42YTJkcV9kckJwUktVcWpRcThyRnozbUJDQlpVckRtVF9McDQtbTVSZ0NWWjFMZmxyYzFtSHprOHdnZUxtU2NNM2lpdkJrTlRkc2FSanRpVUs5eVRLSGVyM2Y2WjczMlU?oc=5",
-      "source": "무등뉴스",
-      "date": "2026-12-31",
-      "press": 1
-    },
-    {
       "title": "2027년 새해를 맞이하는 붉은 양의 해 ‘광안리 M 드론 × 레이저쇼 2027’ 카운트 다운 특별공연 성료",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WWTJhV1BfOUlFaVJLUGwzaGV6ZUJFc3FwVFJ5X0JLTXNmUXlaRFc1dHJUeFJBZjlKTGtZaTlMZmllRE8telFvT2EySmxXM1h3eEZzZ3N4VFkzRU9wUlV3U3hMU2dKeWZmeC1GLQ?oc=5",
       "source": "파이낸스투데이",
@@ -70,9 +63,16 @@
       "source": "뉴시스",
       "date": "2027-01-01",
       "press": 1
+    },
+    {
+      "title": "부산, 종소리와 드론 불빛으로 2027 정미년 새해 열었다",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0wMUJCUnVCUlhhSFVfdVgzVlE1eG1IYkhBZlJMd0tmX1l3aHJDMUh3bkNxR0gwRkNyUG9hQnI3NVlibjBwXzhKSHp0cG9nZWFNZ21RUThSNW0zdHZ2?oc=5",
+      "source": "부산경제",
+      "date": "2027-01-01",
+      "press": 1
     }
   ],
-  "newsTotal": 27,
+  "newsTotal": 26,
   "jobs": [
     {
       "title": "(주)벨로넥스 드론·로봇 개발팀 신입·경력 채용 (학력 무관)",
@@ -206,17 +206,17 @@
   ],
   "status": [
     {
-      "name": "구글뉴스 무인비행장치",
-      "ok": true,
-      "read": 3,
-      "kept": 0,
-      "error": null
-    },
-    {
       "name": "구글뉴스 드론 자격 OR 드론 조종자",
       "ok": true,
       "read": 5,
       "kept": 5,
+      "error": null
+    },
+    {
+      "name": "구글뉴스 무인비행장치",
+      "ok": true,
+      "read": 2,
+      "kept": 0,
       "error": null
     },
     {
@@ -236,8 +236,8 @@
     {
       "name": "구글뉴스 드론",
       "ok": true,
-      "read": 100,
-      "kept": 40,
+      "read": 99,
+      "kept": 39,
       "error": null
     },
     {
@@ -257,26 +257,12 @@
     {
       "name": "매일신문",
       "ok": true,
-      "read": 260,
+      "read": 259,
       "kept": 0,
       "error": null
     },
     {
       "name": "경북신문",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "경북도민일보",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "대구일보",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -290,7 +276,7 @@
       "error": null
     },
     {
-      "name": "경상매일신문",
+      "name": "대구일보",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -304,14 +290,21 @@
       "error": null
     },
     {
-      "name": "데일리대구경북뉴스",
+      "name": "경북도민일보",
       "ok": true,
       "read": 50,
       "kept": 0,
       "error": null
     },
     {
-      "name": "브레이크뉴스 대구경북",
+      "name": "경상매일신문",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "데일리대구경북뉴스",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -325,11 +318,11 @@
       "error": null
     },
     {
-      "name": "드론정보포털 구인 2쪽",
-      "ok": true,
-      "read": 10,
-      "kept": 7,
-      "error": null
+      "name": "브레이크뉴스 대구경북",
+      "ok": false,
+      "read": 0,
+      "kept": 0,
+      "error": "URLError"
     },
     {
       "name": "드론정보포털 구인 1쪽",
@@ -339,10 +332,10 @@
       "error": null
     },
     {
-      "name": "자격시험 자료실",
+      "name": "드론정보포털 구인 2쪽",
       "ok": true,
       "read": 10,
-      "kept": 0,
+      "kept": 7,
       "error": null
     },
     {
@@ -350,6 +343,13 @@
       "ok": true,
       "read": 10,
       "kept": 3,
+      "error": null
+    },
+    {
+      "name": "자격시험 자료실",
+      "ok": true,
+      "read": 10,
+      "kept": 0,
       "error": null
     },
     {
