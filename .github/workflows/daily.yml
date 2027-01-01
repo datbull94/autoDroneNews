@@ -1,0 +1,64 @@
+name: 정기 발송
+
+# 오전 8시·오후 6시(KST) 메일. 첫 실행은 47분 일찍 시작해 정각까지 기다린다.
+# 나머지는 예비 실행: 이미 보낸 회차면 바로 끝나고, 실패했거나 실행이 누락됐으면 다시 보낸다.
+on:
+  schedule:
+    - cron: "13 22 * * *"   # 07:13 KST 오전 회차
+    - cron: "23 23 * * *"   # 08:23 예비
+    - cron: "13 0 * * *"    # 09:13 예비
+    - cron: "43 1 * * *"    # 10:43 예비
+    - cron: "13 8 * * *"    # 17:13 KST 오후 회차
+    - cron: "23 9 * * *"    # 18:23 예비
+    - cron: "13 10 * * *"   # 19:13 예비
+    - cron: "43 11 * * *"   # 20:43 예비
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "연습 실행 (메일을 보내지 않음)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 보낸 기록 가져오기
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 origin data
+          git worktree add -B data ../data origin/data
+      - name: 수집하고 보내기
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python -u scripts/daily.py
+      - name: 기록 저장
+        if: always() && inputs.dry_run != true
+        run: |
+          [ -f out/cache.json ] && cp out/cache.json ../data/
+          cd ../data
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "정기 발송 기록"
+          for i in 1 2 3 4 5 6; do
+            git push origin data && exit 0
+            sleep 10
+            git pull --rebase -X theirs origin data || git rebase --abort || true
+          done
+          exit 1

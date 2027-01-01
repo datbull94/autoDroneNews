@@ -40,7 +40,7 @@ def band_text(k, label, items, when):
 
 def build(d):
     t = datetime.fromisoformat(d["collectedAt"])
-    when = f"{t.month}월 {t.day}일({'월화수목금토일'[t.weekday()]})"
+    when = f"{t.month}월 {t.day}일({'월화수목금토일'[t.weekday()]})" + {"am": " 오전", "pm": " 오후"}.get(d.get("slot"), "")
     subject = f"[{NAME}] {when} " + " · ".join(f"{b.split()[-1] if a != 'gov' else '정부'} {len(d[a])}" for a, b in SECTIONS)
     box = 'style="padding:14px 16px;border:1px solid #dde3ea;border-radius:10px;background:#fff;"'
     parts, bands = [], []
@@ -49,7 +49,7 @@ def build(d):
         li = "".join(
             f'<div style="margin:0 0 12px;"><a href="{e(x["url"])}" style="color:#1d1f22;text-decoration:none;font-size:15px;'
             f'font-weight:600;line-height:1.5;">{e(x["title"])}</a><br><span style="font-size:13px;color:#6b6f76;">{e(info(k, x))}</span></div>'
-            for x in items) or '<div style="font-size:14px;color:#6b6f76;">새 소식이 없습니다.</div>'
+            for x in items) or '<div style="font-size:14px;color:#6b6f76;">새로 올라온 글이 없습니다.</div>'
         parts.append(f'<tr><td {box}><div style="font-size:14px;font-weight:700;color:{ACCENT};margin-bottom:10px;">{label} {len(items)}건</div>{li}</td></tr><tr><td style="height:12px;"></td></tr>')
         if items:
             bands.append((label, band_text(k, label, items, when)))

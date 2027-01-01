@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import KST, clean, hit, http_get, match  # noqa: E402
+from common import KST, clean, hit, http_get, item_keys, match  # noqa: E402
 
 NOW = datetime.now(KST)
 CFG = json.load(open("config/digest.json", encoding="utf-8"))
@@ -48,6 +48,16 @@ def together(tasks):
     """여러 정보원을 동시에 읽어 순서대로 합친다."""
     with ThreadPoolExecutor(6) as ex:
         return [x for r in ex.map(lambda t: guarded(*t), tasks) for x in r]
+
+
+# 이미 메일로 보낸 글. SENT_FILE 을 주지 않으면(시험 메일) 거르지 않는다.
+SENT_FILE = os.environ.get("SENT_FILE", "")
+sent = json.load(open(SENT_FILE, encoding="utf-8"))["items"] if SENT_FILE and os.path.exists(SENT_FILE) else []
+sent_keys = {(x["kind"], k) for x in sent for k in x["keys"]}
+
+
+def was_sent(kind, x):
+    return any((kind, k) in sent_keys for k in item_keys(kind, x))
 
 
 def recent(date, kind):
@@ -131,6 +141,9 @@ def news():
     for x in sorted(found, key=lambda x: x["date"], reverse=True):
         g = next((g for g in groups if same(g[0]["title"], x["title"])), None)
         g.append(x) if g else groups.append([x])
+    old = [x["title"] for x in sent if x["kind"] == "news"]
+    groups = [g for g in groups if not any(was_sent("news", x) for x in g)
+              and not any(same(g[0]["title"], t) for t in old)]
     # 여러 매체가 다룬 소식과 자격·채용·규제 소식을 앞에 둔다
     groups.sort(key=lambda g: (min(len({x["source"] for x in g}), 5)
                                + 2 * match(CFG["boost_patterns"], g[0]["title"]), g[0]["date"]), reverse=True)
@@ -199,7 +212,8 @@ def gov_rss(url, source):
 
 
 def newest(items, kind):
-    uniq = {re.sub(r"\W", "", x["title"]): x for x in sorted(items, key=lambda x: x["_t"])}
+    uniq = {item_keys(kind, x)[0]: x for x in sorted(items, key=lambda x: x["_t"])
+            if not was_sent(kind, x)}
     return sorted(uniq.values(), key=lambda x: x["_t"], reverse=True)[:CFG["max"][kind]]
 
 

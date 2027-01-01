@@ -40,3 +40,9 @@ def hit(words, text):
 
 def match(patterns, text):
     return sum(bool(re.search(p, text)) for p in patterns)
+
+
+def item_keys(kind, x):
+    """같은 글인지 가리는 열쇠. 구인은 회사가 다르면 제목이 같아도 다른 글로 본다."""
+    title = re.sub(r"\W", "", x["title"])
+    return [f"{x['source']}|{title}" if kind == "jobs" else title, x["url"]]
