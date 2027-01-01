@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2027-01-01T16:40:03+09:00",
+  "collectedAt": "2027-01-01T16:44:47+09:00",
   "news": [
     {
       "title": "안산시, 미취업 청년 20명 드론 1종 자격취득 지원… 민·관·학 취업 연계",
@@ -16,11 +16,11 @@
       "press": 1
     },
     {
-      "title": "공영민 고흥군수 신년사 “우주·드론·스마트팜 본격화… 더 큰 고흥 도약”",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsUFZKaFdhR1VZZkdHOHpTXzdjb3p4ZGVlN0UxYm1kZ0RaMEVzZFhjQjB2SzF0eVN3Q2c1bUhZMy0tYWpwVDgtV0ZKY2I3Y3hKZE95T0l1RktVeGR4Y0pva1JZX29LS0NLbHl1d1FR0gFwQVVfeXFMTXY4WjYxSGNnM3hnT21ZXzNHd0RPQ25CQ3pLS0Fwc0FnS2VUaHlkN0hGdDVLZmtoWFJQVDBDeHRBWUtIWTdXTDBTSFVDY01EQ3ZJTkZURTZjT3RrU2ZfTmYzdGJMRzhGUnh5TzhKQlpCWQ?oc=5",
-      "source": "전라일보",
+      "title": "[신년사] 공영민 고흥군수 “우주·드론·스마트팜...미래 100년 연다”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vSHQ1RHdoOTN0bi1MOUkyNXVrUDdaUTQ0M0htV1I4OENZb1dnRTVZaWoyenEzZVp6aEVGTGFUMV9KUk5JcGRnUDl6emtUWEF3VlV4a1lBblV1bVF3WFhJX21RYkdfWC1lcWfSAW5BVV95cUxNM2ljUDBKMGp0SGl4QlduT1puYjNvTUhHakI3TGhVd29FYTh5cldFTmhOXzJkWXc0QjdCZ2pFR1hzUHktSXJtTTNFaEdmVUg2blI5WVpYSzhteEtXYU1GVDBDaU4yYTZKS1czNld1Zw?oc=5",
+      "source": "파이낸스뉴스 I 파이낸스뉴스TV",
       "date": "2027-01-01",
-      "press": 4
+      "press": 5
     },
     {
       "title": "익산시, 미래 농업 이끌 드론 전문인력 키운다",
@@ -35,13 +35,6 @@
       "source": "서울신문",
       "date": "2026-12-31",
       "press": 1
-    },
-    {
-      "title": "경주 신라대종서 새해맞이 타종식 열려… 드론·불꽃놀이는 ‘전면 취소’",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1acmRfcXJxM0dUVHR0YW1KVmE0S2lvMVIzRXk3eDYwd2M2cGhWTi1WNzhqUGhQV3o4OVFETTZvNXkxaHBUamxqX3Q0OVE5Mjdkc0pPR1JGM1DSAVdBVV95cUxQczdaMTloVjNFTnZHYzhjOE1FNmZ1VEx1c0M1SnNnLVFTZmJqY2RHRjZqQWJQb2F0ZmJEdy1POC1NNUNUN0VlcndyTW94TWRBM1hQMUNGbnc?oc=5",
-      "source": "세계일보",
-      "date": "2026-12-31",
-      "press": 3
     },
     {
       "title": "영암군, 드론·3차원 기술로 농어촌 교실 깨웠다...글로컬 인공지능(AI) 교육 성과 공유",
@@ -68,6 +61,13 @@
       "title": "프리뉴 멀리콥터 드론, 조달청 혁신 제품 지정",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1WM0xHZWcyc3dhMV9GU1FYQjFpWTVxeUlPUmNYekZHUHZaaFlBQ0VKNkJkbFhMNW44VEx5cHdaRkRkVXdHSXRURmRTZzNsMmM4WVF6T3ZEY00zaElhNGZJeVl1UjgtQQ?oc=5",
       "source": "디일렉",
+      "date": "2026-12-31",
+      "press": 2
+    },
+    {
+      "title": "경주 신라대종서 새해맞이 타종식 열려… 드론·불꽃놀이는 ‘전면 취소’",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1acmRfcXJxM0dUVHR0YW1KVmE0S2lvMVIzRXk3eDYwd2M2cGhWTi1WNzhqUGhQV3o4OVFETTZvNXkxaHBUamxqX3Q0OVE5Mjdkc0pPR1JGM1DSAVdBVV95cUxQczdaMTloVjNFTnZHYzhjOE1FNmZ1VEx1c0M1SnNnLVFTZmJqY2RHRjZqQWJQb2F0ZmJEdy1POC1NNUNUN0VlcndyTW94TWRBM1hQMUNGbnc?oc=5",
+      "source": "세계일보",
       "date": "2026-12-31",
       "press": 2
     }
@@ -229,8 +229,8 @@
     {
       "name": "구글뉴스 (대구 OR 경북) 드론",
       "ok": true,
-      "read": 20,
-      "kept": 3,
+      "read": 18,
+      "kept": 2,
       "error": null
     },
     {
@@ -241,16 +241,16 @@
       "error": null
     },
     {
-      "name": "뉴시스 속보",
+      "name": "연합뉴스 전체",
       "ok": true,
-      "read": 100,
+      "read": 120,
       "kept": 0,
       "error": null
     },
     {
-      "name": "연합뉴스 전체",
+      "name": "뉴시스 속보",
       "ok": true,
-      "read": 120,
+      "read": 100,
       "kept": 0,
       "error": null
     },
@@ -262,13 +262,6 @@
       "error": null
     },
     {
-      "name": "경북신문",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
       "name": "대구일보",
       "ok": true,
       "read": 50,
@@ -276,7 +269,7 @@
       "error": null
     },
     {
-      "name": "경북도민일보",
+      "name": "경북신문",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -290,6 +283,20 @@
       "error": null
     },
     {
+      "name": "대구신문",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "데일리대구경북뉴스",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
       "name": "경상매일신문",
       "ok": true,
       "read": 50,
@@ -297,7 +304,7 @@
       "error": null
     },
     {
-      "name": "대구신문",
+      "name": "경북도민일보",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -309,13 +316,6 @@
       "read": 3541,
       "kept": 0,
       "error": null
-    },
-    {
-      "name": "데일리대구경북뉴스",
-      "ok": false,
-      "read": 0,
-      "kept": 0,
-      "error": "URLError"
     },
     {
       "name": "브레이크뉴스 대구경북",
@@ -339,17 +339,17 @@
       "error": null
     },
     {
-      "name": "자격시험 자료실",
-      "ok": true,
-      "read": 10,
-      "kept": 0,
-      "error": null
-    },
-    {
       "name": "자격시험 공지사항",
       "ok": true,
       "read": 10,
       "kept": 3,
+      "error": null
+    },
+    {
+      "name": "자격시험 자료실",
+      "ok": true,
+      "read": 10,
+      "kept": 0,
       "error": null
     },
     {
