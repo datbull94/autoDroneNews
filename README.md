@@ -15,7 +15,8 @@ Secrets에 `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `EMAIL_TO`를 넣고 **Actions �
 
 ## 정기 발송
 
-- `정기 발송` 워크플로가 오전 8시·오후 6시에 보냅니다. 실패하면 그 자리에서 3번까지, 이후 예비 실행 3번이 다시 시도합니다.
+- `정기 발송` 워크플로가 오전 8시·오후 6시에 보냅니다. 실패하면 그 자리에서 3번까지, 이후 예비 실행이 다시 시도합니다.
+- GitHub 예약은 몇 시간씩 늦어질 수 있어, Claude 예약 작업이 `scripts/kick.sh`로 제시간에 깨웁니다.
 - 보낸 글은 `data` 브랜치의 `state/sent.json`에 기록하고 다시 보내지 않습니다. 시험 메일은 기록하지 않습니다.
 - 멈추려면 Actions → 정기 발송 → Disable workflow 를 누릅니다.
 
