@@ -22,8 +22,11 @@ select{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid va
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
 label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer}
 input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ac)}
-.head{background:var(--soft);font-weight:700}
-.head b{flex:1}.head span{color:var(--sub);font-weight:400;font-size:14px}
+.head{display:flex;align-items:center;background:var(--soft);font-weight:700;padding-right:10px}
+.head label{flex:1;min-width:0}
+.cp{flex:none;color:var(--ac);font-weight:700;border-color:var(--ac)}
+.cp:disabled{opacity:.4;cursor:default}
+.head span{color:var(--sub);font-weight:400;font-size:14px}
 .row{display:flex;align-items:flex-start;border-top:1px solid var(--line)}
 .row label{flex:1;min-width:0}
 .t{display:block;font-weight:600}
@@ -54,7 +57,7 @@ textarea{width:100%;height:50vh;border:1px solid var(--line);border-radius:10px;
   <p class="hint" id="hint" role="status">불러오는 중입니다.</p>
   <div id="list"></div>
 </main>
-<div class="bar" id="bar" hidden><div><span id="count"></span><button class="main" id="go" type="button">확인하고 복사</button></div></div>
+<div class="bar" id="bar" hidden><div><span id="count"></span><button class="main" id="go" type="button">전체 복사</button></div></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="in">
   <h2 id="dt"></h2><p id="dp"></p>
   <textarea id="out" aria-label="밴드에 붙여넣을 글" spellcheck="false"></textarea>
@@ -80,16 +83,17 @@ function info(k,x){
 }
 const picked=k=>data[k].filter(x=>!off.has(x.url));
 const total=()=>SEC.reduce((n,[k])=>n+picked(k).length,0);
-function text(){
-  const parts=SEC.filter(([k])=>picked(k).length).map(([k,label])=>
+function text(only){
+  const sec=SEC.filter(([k])=>!only||k===only);
+  const parts=sec.filter(([k])=>picked(k).length).map(([k,label])=>
     [`[${label}] ${runName(run)}`,"",...picked(k).flatMap((x,i)=>[`${i+1}. ${x.title}`,`(${info(k,x)})`,x.url,""])].join("\n").trim());
-  if(SEC.some(([k])=>k!=="news"&&picked(k).length))parts.push(NOTICE);
+  if(sec.some(([k])=>k!=="news"&&picked(k).length))parts.push(NOTICE);
   return parts.join("\n\n");
 }
 function sync(){
   store.set("off:"+run,[...off]);
   document.querySelectorAll(".row").forEach(r=>{const o=off.has(r.dataset.u);r.classList.toggle("off",o);r.querySelector("input").checked=!o});
-  for(const[k]of SEC){const h=$("h-"+k);if(!h)continue;const n=picked(k).length,a=data[k].length;h.checked=n===a;h.indeterminate=n>0&&n<a;$("n-"+k).textContent=`${n}/${a}건`}
+  for(const[k]of SEC){const h=$("h-"+k);if(!h)continue;const n=picked(k).length,a=data[k].length;h.checked=n===a;h.indeterminate=n>0&&n<a;$("n-"+k).textContent=`${n}/${a}건`;$("c-"+k).disabled=!n}
   const n=total();$("count").textContent=`${n}건 선택`;$("go").disabled=!n;$("all").textContent=n?"전체 해제":"전체 선택";
 }
 function set(urls,on){urls.forEach(u=>on?off.delete(u):off.add(u));sync()}
@@ -97,9 +101,10 @@ function draw(){
   const list=$("list");list.replaceChildren();
   for(const[k,label]of SEC){
     if(!data[k].length)continue;
-    const s=el("section"),h=el("label","head"),c=el("input");c.type="checkbox";c.id="h-"+k;
+    const s=el("section"),h=el("div","head"),hl=el("label"),cp=el("button","cp","복사"),c=el("input");c.type="checkbox";c.id="h-"+k;
     c.onchange=()=>set(data[k].map(x=>x.url),c.checked);
-    const n=el("span");n.id="n-"+k;h.append(c,el("b",null,label),n);s.append(h);
+    const n=el("span");n.id="n-"+k;hl.append(c,el("b",null,label),n);
+    cp.type="button";cp.id="c-"+k;cp.setAttribute("aria-label",label+"만 복사");cp.onclick=()=>show(k);h.append(hl,cp);s.append(h);
     data[k].forEach((x,i)=>{
       const r=el("div","row"),l=el("label"),b=el("input"),w=el("span");r.dataset.u=x.url;b.type="checkbox";
       b.onchange=()=>set([x.url],b.checked);
@@ -110,7 +115,7 @@ function draw(){
     list.append(s);
   }
   const any=SEC.some(([k])=>data[k].length);
-  $("hint").textContent=any?"뺄 글의 체크를 풀고 아래 버튼을 누르세요. 번호는 자동으로 다시 매겨집니다.":"이 회차에는 새로 올라온 글이 없습니다.";
+  $("hint").textContent=any?"뺄 글의 체크를 풀고 카테고리 옆 복사를 누르세요. 모두 한꺼번에 담으려면 아래 전체 복사를 누르세요.":"이 회차에는 새로 올라온 글이 없습니다.";
   $("bar").hidden=$("all").hidden=!any;sync();
 }
 async function open(r){
@@ -126,7 +131,8 @@ async function copy(){
   $("dt").textContent=ok?"복사했습니다":"아래 글을 복사하세요";
   $("dp").textContent=ok?"밴드 글쓰기 창에 붙여넣으세요. 여기서 고친 뒤 다시 복사해도 됩니다.":"자동 복사가 막혀 있습니다. 전체 선택된 글을 길게 눌러 복사하세요.";
 }
-$("go").onclick=()=>{$("out").value=text();$("dlg").showModal();copy()};
+function show(only){$("out").value=text(only);$("dlg").showModal();copy()}
+$("go").onclick=()=>show();
 $("again").onclick=copy;$("close").onclick=()=>$("dlg").close();
 $("all").onclick=()=>set(SEC.flatMap(([k])=>data[k].map(x=>x.url)),!total());
 $("run").onchange=e=>open(e.target.value);
