@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2027-01-01T16:39:35+09:00",
+  "collectedAt": "2027-01-01T16:40:03+09:00",
   "news": [
     {
       "title": "안산시, 미취업 청년 20명 드론 1종 자격취득 지원… 민·관·학 취업 연계",
@@ -213,17 +213,17 @@
       "error": null
     },
     {
+      "name": "구글뉴스 국토교통부 드론",
+      "ok": true,
+      "read": 6,
+      "kept": 3,
+      "error": null
+    },
+    {
       "name": "구글뉴스 드론 자격 OR 드론 조종자",
       "ok": true,
       "read": 5,
       "kept": 5,
-      "error": null
-    },
-    {
-      "name": "구글뉴스 국토교통부 드론",
-      "ok": true,
-      "read": 5,
-      "kept": 3,
       "error": null
     },
     {
@@ -257,12 +257,26 @@
     {
       "name": "매일신문",
       "ok": true,
-      "read": 274,
+      "read": 273,
       "kept": 0,
       "error": null
     },
     {
       "name": "경북신문",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "대구일보",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "경북도민일보",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -283,35 +297,7 @@
       "error": null
     },
     {
-      "name": "데일리대구경북뉴스",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
       "name": "대구신문",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "경북도민일보",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "대구일보",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "브레이크뉴스 대구경북",
       "ok": true,
       "read": 50,
       "kept": 0,
@@ -323,6 +309,20 @@
       "read": 3541,
       "kept": 0,
       "error": null
+    },
+    {
+      "name": "데일리대구경북뉴스",
+      "ok": false,
+      "read": 0,
+      "kept": 0,
+      "error": "URLError"
+    },
+    {
+      "name": "브레이크뉴스 대구경북",
+      "ok": false,
+      "read": 0,
+      "kept": 0,
+      "error": "URLError"
     },
     {
       "name": "드론정보포털 구인 1쪽",
@@ -339,17 +339,17 @@
       "error": null
     },
     {
-      "name": "자격시험 공지사항",
-      "ok": true,
-      "read": 10,
-      "kept": 3,
-      "error": null
-    },
-    {
       "name": "자격시험 자료실",
       "ok": true,
       "read": 10,
       "kept": 0,
+      "error": null
+    },
+    {
+      "name": "자격시험 공지사항",
+      "ok": true,
+      "read": 10,
+      "kept": 3,
       "error": null
     },
     {
