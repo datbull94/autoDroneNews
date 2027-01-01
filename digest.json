@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2027-01-01T16:32:09+09:00",
+  "collectedAt": "2027-01-01T16:39:35+09:00",
   "news": [
     {
       "title": "안산시, 미취업 청년 20명 드론 1종 자격취득 지원… 민·관·학 취업 연계",
@@ -155,21 +155,61 @@
       "deadline": "2027-01-15"
     }
   ],
-  "exam": [],
+  "exam": [
+    {
+      "title": "[공지] 자격증명서 인터넷 발급비용 조정 안내",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/view.do?menu_idx=9&manage_idx=10&board_idx=1624&viewPage=1",
+      "source": "교통안전공단 공지",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "[초경량/드론포함] 2027년도 초경량비행장치 조종자 증명 시험 시행계획 공고",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/view.do?menu_idx=9&manage_idx=10&board_idx=1617&viewPage=1",
+      "source": "교통안전공단 공지",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "[시험정보] 2027년도 항공분야 자격시험 시행일정 안내",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/view.do?menu_idx=9&manage_idx=10&board_idx=1611&viewPage=1",
+      "source": "교통안전공단 공지",
+      "date": "2026-12-07"
+    }
+  ],
   "gov": [
+    {
+      "title": "무인비행장치 특별비행을 위한 안전기준 및 승인절차에 관한 기준 일부개정안 행정예고",
+      "url": "https://www.molit.go.kr/broa/USR/law/m_11967/dtl.jsp?r_id=10236",
+      "source": "국토교통부 입법예고",
+      "date": "2026-12-29",
+      "deadline": "2027-01-17"
+    },
     {
       "title": "[항공안전기술원] 드론 산업·안전·기술 분야 전문가 인력풀(Pool) 모집 안내",
       "url": "https://droneportal.or.kr/main/web/bbs/notice/3020",
       "source": "드론정보포털",
       "date": "2026-12-24"
+    },
+    {
+      "title": "공항시설법 시행규칙 일부개정령안 입법예고",
+      "url": "https://www.molit.go.kr/broa/USR/law/m_11967/dtl.jsp?r_id=10217",
+      "source": "국토교통부 입법예고",
+      "date": "2026-12-16",
+      "deadline": "2027-01-25"
+    },
+    {
+      "title": "공항시설법 시행령 일부개정령안 입법예고",
+      "url": "https://www.molit.go.kr/broa/USR/law/m_11967/dtl.jsp?r_id=10216",
+      "source": "국토교통부 입법예고",
+      "date": "2026-12-16",
+      "deadline": "2027-01-25"
     }
   ],
   "status": [
     {
-      "name": "구글뉴스 드론",
+      "name": "구글뉴스 무인비행장치",
       "ok": true,
-      "read": 100,
-      "kept": 42,
+      "read": 4,
+      "kept": 0,
       "error": null
     },
     {
@@ -182,7 +222,7 @@
     {
       "name": "구글뉴스 국토교통부 드론",
       "ok": true,
-      "read": 6,
+      "read": 5,
       "kept": 3,
       "error": null
     },
@@ -194,9 +234,16 @@
       "error": null
     },
     {
-      "name": "구글뉴스 무인비행장치",
+      "name": "구글뉴스 드론",
       "ok": true,
-      "read": 4,
+      "read": 100,
+      "kept": 42,
+      "error": null
+    },
+    {
+      "name": "뉴시스 속보",
+      "ok": true,
+      "read": 100,
       "kept": 0,
       "error": null
     },
@@ -208,44 +255,9 @@
       "error": null
     },
     {
-      "name": "뉴시스 속보",
-      "ok": true,
-      "read": 100,
-      "kept": 0,
-      "error": null
-    },
-    {
       "name": "매일신문",
       "ok": true,
-      "read": 276,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "대구일보",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "경북일보",
-      "ok": true,
-      "read": 3541,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "대구신문",
-      "ok": true,
-      "read": 50,
-      "kept": 0,
-      "error": null
-    },
-    {
-      "name": "경북도민일보",
-      "ok": true,
-      "read": 50,
+      "read": 274,
       "kept": 0,
       "error": null
     },
@@ -278,9 +290,37 @@
       "error": null
     },
     {
+      "name": "대구신문",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "경북도민일보",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "대구일보",
+      "ok": true,
+      "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
       "name": "브레이크뉴스 대구경북",
       "ok": true,
       "read": 50,
+      "kept": 0,
+      "error": null
+    },
+    {
+      "name": "경북일보",
+      "ok": true,
+      "read": 3541,
       "kept": 0,
       "error": null
     },
@@ -300,23 +340,23 @@
     },
     {
       "name": "자격시험 공지사항",
-      "ok": false,
-      "read": 0,
-      "kept": 0,
-      "error": "URLError"
+      "ok": true,
+      "read": 10,
+      "kept": 3,
+      "error": null
     },
     {
       "name": "자격시험 자료실",
-      "ok": false,
-      "read": 0,
+      "ok": true,
+      "read": 10,
       "kept": 0,
-      "error": "URLError"
+      "error": null
     },
     {
-      "name": "드론정보포털 공지",
+      "name": "항공안전기술원 보도자료",
       "ok": true,
-      "read": 13,
-      "kept": 1,
+      "read": 25,
+      "kept": 0,
       "error": null
     },
     {
@@ -327,31 +367,31 @@
       "error": null
     },
     {
-      "name": "국토부 입법예고",
-      "ok": false,
-      "read": 0,
-      "kept": 0,
-      "error": "URLError"
+      "name": "드론정보포털 공지",
+      "ok": true,
+      "read": 13,
+      "kept": 1,
+      "error": null
     },
     {
       "name": "국토부 보도자료",
-      "ok": false,
-      "read": 0,
+      "ok": true,
+      "read": 10,
       "kept": 0,
-      "error": "URLError"
+      "error": null
     },
     {
       "name": "국토부 공지사항",
-      "ok": false,
-      "read": 0,
+      "ok": true,
+      "read": 10,
       "kept": 0,
-      "error": "URLError"
+      "error": null
     },
     {
-      "name": "항공안전기술원 보도자료",
+      "name": "국토부 입법예고",
       "ok": true,
-      "read": 25,
-      "kept": 0,
+      "read": 50,
+      "kept": 3,
       "error": null
     }
   ]
