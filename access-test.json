@@ -1,9 +1,9 @@
 {
-  "testedAt": "2027-01-01T16:18:15+09:00",
+  "testedAt": "2027-01-01T16:19:00+09:00",
   "count": {
-    "ok": 42,
-    "check": 1,
-    "fail": 6
+    "ok": 49,
+    "check": 0,
+    "fail": 0
   },
   "results": [
     {
@@ -13,7 +13,7 @@
       "url": "https://news.google.com/rss/search?q=%EB%93%9C%EB%A1%A0&hl=ko&gl=KR&ceid=KR:ko",
       "tries": 1,
       "status": 200,
-      "bytes": 120518,
+      "bytes": 120562,
       "items": 102,
       "drone": 102,
       "samples": [
@@ -34,9 +34,9 @@
       "url": "https://news.google.com/rss/search?q=%EB%AC%B4%EC%9D%B8%EB%B9%84%ED%96%89%EC%9E%A5%EC%B9%98&hl=ko&gl=KR&ceid=KR:ko",
       "tries": 1,
       "status": 200,
-      "bytes": 119666,
+      "bytes": 119475,
       "items": 100,
-      "drone": 28,
+      "drone": 31,
       "samples": [
         "시속 200km의 비행 속도를 자랑하는 장거리 다목적 무인 항공기 VTUAV-MALE의 근접 사진입니다. - Vietnam.vn",
         "동서발전 사내창업기업 스킵, 무인비행장치 탐지기술로 시험 부정행위 차단 - 일렉트릭파워",
@@ -45,8 +45,8 @@
         "부여군 드론교육체험센터, 무인수직이착륙기 전문 교육기관 추가 지정 - 뉴스파이어"
       ],
       "result": "ok",
-      "detail": "글 100건, 제목에 '드론' 28건",
-      "seconds": 0.5
+      "detail": "글 100건, 제목에 '드론' 31건",
+      "seconds": 0.4
     },
     {
       "group": "뉴스",
@@ -88,7 +88,7 @@
       ],
       "result": "ok",
       "detail": "글 100건, 제목에 '드론' 97건",
-      "seconds": 0.5
+      "seconds": 0.4
     },
     {
       "group": "뉴스",
@@ -97,7 +97,7 @@
       "url": "https://news.google.com/rss/search?q=%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80+%EB%93%9C%EB%A1%A0&hl=ko&gl=KR&ceid=KR:ko",
       "tries": 1,
       "status": 200,
-      "bytes": 108861,
+      "bytes": 109195,
       "items": 100,
       "drone": 100,
       "samples": [
@@ -109,7 +109,7 @@
       ],
       "result": "ok",
       "detail": "글 100건, 제목에 '드론' 100건",
-      "seconds": 0.5
+      "seconds": 0.4
     },
     {
       "group": "뉴스",
@@ -130,7 +130,7 @@
       ],
       "result": "ok",
       "detail": "글 100건, 제목에 '드론' 98건",
-      "seconds": 0.5
+      "seconds": 0.4
     },
     {
       "group": "뉴스",
@@ -139,19 +139,19 @@
       "url": "https://www.yna.co.kr/rss/news.xml",
       "tries": 1,
       "status": 200,
-      "bytes": 94376,
+      "bytes": 94477,
       "items": 120,
       "drone": 0,
       "samples": [
+        "[영상] \"살려줘!\" 공포의 순간…'통제 불능' 관람차에 아이들 '비명'",
         "프로농구 DB, 21점 열세 뒤집고 4연패 탈출…알바노 36점",
         "러 외무부 대변인, 새해인사 전한 北김여정에 숄·찻잔 선물",
         "장동혁 \"당 지지율 오르니 나가라고\"…비대위·사퇴론 일축(종합)",
-        "[프로농구 원주전적] DB 93-89 LG",
-        "서귀포시 서부 등 제주 3곳 강풍주의보"
+        "[프로농구 원주전적] DB 93-89 LG"
       ],
       "result": "ok",
       "detail": "글 120건, 제목에 '드론' 0건",
-      "seconds": 1.5
+      "seconds": 1.7
     },
     {
       "group": "뉴스",
@@ -181,8 +181,8 @@
       "url": "https://www.imaeil.com/rss",
       "tries": 1,
       "status": 200,
-      "bytes": 306663,
-      "items": 288,
+      "bytes": 302379,
+      "items": 284,
       "drone": 0,
       "samples": [
         "[속보]김어준 '曺탄핵 반대' 대학생들 \"앞뒤 안 맞아\" 비판…찬성 교사모임엔 '극찬'",
@@ -192,8 +192,8 @@
         "차기 대권 적합도 오세훈 23%·한동훈 10%·장동혁 7%…吳, 전 연령대 1위"
       ],
       "result": "ok",
-      "detail": "글 288건, 제목에 '드론' 0건",
-      "seconds": 2.0
+      "detail": "글 284건, 제목에 '드론' 0건",
+      "seconds": 1.8
     },
     {
       "group": "뉴스",
@@ -214,7 +214,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 3.2
+      "seconds": 3.5
     },
     {
       "group": "뉴스",
@@ -235,7 +235,7 @@
       ],
       "result": "ok",
       "detail": "글 3541건, 제목에 '드론' 7건",
-      "seconds": 5.7
+      "seconds": 6.1
     },
     {
       "group": "뉴스",
@@ -256,7 +256,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 3.1
+      "seconds": 4.7
     },
     {
       "group": "뉴스",
@@ -277,7 +277,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 2.7
+      "seconds": 4.5
     },
     {
       "group": "뉴스",
@@ -298,7 +298,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 1.2
+      "seconds": 1.4
     },
     {
       "group": "뉴스",
@@ -340,7 +340,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 1.0
+      "seconds": 1.3
     },
     {
       "group": "뉴스",
@@ -361,7 +361,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 0.8
+      "seconds": 1.0
     },
     {
       "group": "뉴스",
@@ -382,7 +382,7 @@
       ],
       "result": "ok",
       "detail": "글 50건, 제목에 '드론' 0건",
-      "seconds": 1.9
+      "seconds": 2.1
     },
     {
       "group": "구인",
@@ -397,7 +397,7 @@
       ],
       "result": "ok",
       "detail": "서버 응답 확인(키 필요)",
-      "seconds": 0.9
+      "seconds": 1.2
     },
     {
       "group": "구인",
@@ -417,7 +417,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 94개",
-      "seconds": 1.7
+      "seconds": 2.1
     },
     {
       "group": "구인",
@@ -432,7 +432,7 @@
       ],
       "result": "ok",
       "detail": "서버 응답 확인(키 필요)",
-      "seconds": 1.1
+      "seconds": 1.4
     },
     {
       "group": "구인",
@@ -450,7 +450,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 3개",
-      "seconds": 1.2
+      "seconds": 1.5
     },
     {
       "group": "구인",
@@ -464,7 +464,7 @@
       "samples": [],
       "result": "ok",
       "detail": "한글 링크 0개",
-      "seconds": 1.3
+      "seconds": 1.6
     },
     {
       "group": "자격시험",
@@ -504,7 +504,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 63개",
-      "seconds": 1.2
+      "seconds": 1.4
     },
     {
       "group": "자격시험",
@@ -524,7 +524,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 63개",
-      "seconds": 1.1
+      "seconds": 1.3
     },
     {
       "group": "자격시험",
@@ -544,7 +544,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 52개",
-      "seconds": 1.0
+      "seconds": 1.1
     },
     {
       "group": "자격시험",
@@ -571,11 +571,20 @@
       "name": "국토부 보도자료 RSS",
       "kind": "rss",
       "url": "https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
+      "tries": 1,
+      "status": 200,
+      "bytes": 7402,
+      "items": 10,
+      "drone": 0,
+      "samples": [
+        "[설명] 1차 공공기관 지방이전 과정에서 발생한 차입금은 향후 종전부동산 개발수익을 통해 상환할 수 있을 것으로 전망됩니다.",
+        "[설명] 공공기관과 입주기업 간 연구용역 및 공동 프로젝트 실적만으로 산업 연계·협력 성과를 평가하는 것은 한계가 있습니다.",
+        "[참고] 제2차 공공기관 지방 이전, 이전공공기관 지정 고시",
+        "새벽 4시부터 모두의카드 추가 환급, 내년부터 교통비 혜택 더 넓어진다",
+        "‘26년 11월 주택통계"
+      ],
+      "result": "ok",
+      "detail": "글 10건, 제목에 '드론' 0건",
       "seconds": 3.2
     },
     {
@@ -583,60 +592,101 @@
       "name": "국토부 공지사항 RSS",
       "kind": "rss",
       "url": "https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=N01_B",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
-      "seconds": 3.5
+      "tries": 1,
+      "status": 200,
+      "bytes": 72192,
+      "items": 10,
+      "drone": 0,
+      "samples": [
+        "2026년 철도 개량건널목 지정 고시",
+        "경원선 남측구간(백마고지~군사분계선) 철도복원 건설사업 실시계획 변경 승인",
+        "공공주택건설 사업계획 승인(평택고덕 A-72BL)",
+        "공공주택건설 사업계획 변경승인(파주운정3 A6BL)",
+        "공공주택건설 사업계획 변경승인(평택고덕 Aab-18-1BL)"
+      ],
+      "result": "ok",
+      "detail": "글 10건, 제목에 '드론' 0건",
+      "seconds": 4.0
     },
     {
       "group": "국토교통부",
       "name": "국토부 RSS 안내 페이지",
       "kind": "html",
       "url": "https://www.molit.go.kr/USR/p_etc_rsssvc/m_123/ers.jsp",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
-      "seconds": 3.2
+      "tries": 1,
+      "status": 200,
+      "bytes": 54445,
+      "links": 35,
+      "samples": [
+        "개인정보 목적 외 이용 및 제3자 제공",
+        "개인정보 영향평가 요약본 공개",
+        "알기 쉬운 개인정보 처리방침",
+        "정책연구관리시스템 PRISM",
+        "국토교통부 개인정보처리방침"
+      ],
+      "result": "ok",
+      "detail": "한글 링크 35개",
+      "seconds": 2.7
     },
     {
       "group": "국토교통부",
       "name": "국토부 입법예고 목록",
       "kind": "html",
       "url": "https://www.molit.go.kr/broa/USR/law/m_11967/lst.jsp",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
-      "seconds": 3.6
+      "tries": 1,
+      "status": 200,
+      "bytes": 31060,
+      "links": 12,
+      "samples": [
+        "자율주행자동차 안전 확보 및 상용화 지원을 위한 전담기관 지정 고시 일부개정 고시안 행정예...",
+        "여객자동차터미널 구조 및 설비기준에 관한 규칙 일부개정령안 입법예고",
+        "「자동차 및 자동차부품의 성능과 기준 시행세칙」 일부개정안 행정예고",
+        "[행정예고] 학교용지 복합개발 등 심의위원회 운영세칙 제정안",
+        "산업입지 및 개발에 관한 법률 시행령 일부개정안 입법예고"
+      ],
+      "result": "ok",
+      "detail": "한글 링크 12개",
+      "seconds": 3.7
     },
     {
       "group": "국토교통부",
       "name": "국토부 입법예고 글 (확인된 주소)",
       "kind": "html",
       "url": "https://www.molit.go.kr/broa/USR/law/m_11967/dtl.jsp?r_id=8981",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
-      "seconds": 3.2
+      "tries": 1,
+      "status": 200,
+      "bytes": 36349,
+      "links": 6,
+      "samples": [
+        "(개정안)_항공안전법_시행규칙_일부개정령안.hwpx",
+        "입법예고문(항공안전법+시행규칙+일부개정령안).hwp",
+        "입법예고문(항공안전법+시행규칙+일부개정령안).pdf",
+        "규제영향분석서_미첨부_확인서(268).hwpx",
+        "지상안전사고 신고절차 안내"
+      ],
+      "result": "ok",
+      "detail": "한글 링크 6개",
+      "seconds": 2.5
     },
     {
       "group": "국토교통부",
       "name": "국토부 훈령·지침·고시 목록",
       "kind": "html",
       "url": "https://www.molit.go.kr/atmo/USR/I0204/m_36524/lst.jsp",
-      "tries": 2,
-      "status": 307,
-      "bytes": 0,
-      "result": "fail",
-      "detail": "HTTP 307",
-      "seconds": 3.2
+      "tries": 1,
+      "status": 200,
+      "bytes": 57369,
+      "links": 40,
+      "samples": [
+        "항공교통흐름관리의 기본개념",
+        "한눈에 보는 항행안전시설",
+        "영구·임시 공역의 구분",
+        "흐름관리 더 알아보기!",
+        "알기쉬운 공역 이야기"
+      ],
+      "result": "ok",
+      "detail": "한글 링크 40개",
+      "seconds": 2.6
     },
     {
       "group": "국토교통부",
@@ -656,7 +706,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 57개",
-      "seconds": 1.5
+      "seconds": 1.4
     },
     {
       "group": "항공안전기술원",
@@ -676,7 +726,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 46개",
-      "seconds": 1.4
+      "seconds": 1.8
     },
     {
       "group": "항공안전기술원",
@@ -696,7 +746,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 46개",
-      "seconds": 1.6
+      "seconds": 1.7
     },
     {
       "group": "항공안전기술원",
@@ -716,7 +766,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 59개",
-      "seconds": 1.2
+      "seconds": 1.6
     },
     {
       "group": "드론정보포털",
@@ -736,7 +786,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 47개",
-      "seconds": 2.8
+      "seconds": 3.3
     },
     {
       "group": "드론정보포털",
@@ -756,7 +806,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 43개",
-      "seconds": 1.6
+      "seconds": 1.7
     },
     {
       "group": "드론정보포털",
@@ -776,7 +826,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 40개",
-      "seconds": 1.6
+      "seconds": 1.8
     },
     {
       "group": "드론정보포털",
@@ -796,7 +846,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 34개",
-      "seconds": 1.8
+      "seconds": 2.3
     },
     {
       "group": "드론정보포털",
@@ -816,7 +866,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 15개",
-      "seconds": 0.9
+      "seconds": 1.2
     },
     {
       "group": "공공데이터",
@@ -836,7 +886,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 28개",
-      "seconds": 2.8
+      "seconds": 3.3
     },
     {
       "group": "공공데이터",
@@ -856,7 +906,7 @@
       ],
       "result": "ok",
       "detail": "한글 링크 185개",
-      "seconds": 4.6
+      "seconds": 5.5
     },
     {
       "group": "발송",
@@ -871,7 +921,7 @@
       ],
       "result": "ok",
       "detail": "서버 응답 확인(키 필요)",
-      "seconds": 0.9
+      "seconds": 1.2
     },
     {
       "group": "발송",
@@ -881,7 +931,7 @@
       "tries": 1,
       "result": "ok",
       "detail": "메일 서버 연결됨",
-      "seconds": 0.1
+      "seconds": 0.0
     },
     {
       "group": "발송",
@@ -904,9 +954,9 @@
       "samples": [
         "Bots: An introduction for developers X에서 팔로우 홈 자주묻는질문 앱 API 프로토콜 스키마 Machine-readable version of this page: /bots.md. Bots: An introduction for developers Bots are small applications that run entirely"
       ],
-      "result": "check",
-      "detail": "HTTP 200, 예상과 다른 응답",
-      "seconds": 1.0
+      "result": "ok",
+      "detail": "서버 응답 확인(키 필요)",
+      "seconds": 0.7
     }
   ]
 }
