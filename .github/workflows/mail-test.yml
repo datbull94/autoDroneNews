@@ -1,0 +1,59 @@
+name: 메일 시험
+
+# 수동 실행(Run workflow): 지금 시각으로 수집해 EMAIL_TO 로 [시험] 메일을 보낸다.
+# 코드가 바뀌었을 때(push): 수집과 미리보기만 하고 메일은 보내지 않는다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config/digest.json
+      - scripts/common.py
+      - scripts/collect.py
+      - scripts/mailer.py
+      - .github/workflows/mail-test.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 수집
+        run: python scripts/collect.py
+      - name: 메일 미리보기 만들기
+        run: python scripts/mailer.py
+      - name: 시험 메일 보내기
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python scripts/mailer.py --send --prefix "[시험] "
+      - name: data 브랜치에 결과 저장
+        if: always() && hashFiles('out/digest.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 origin data
+          git worktree add -B data ../data origin/data
+          cp out/digest.json out/mail-preview.html ../data/
+          cd ../data
+          git add digest.json mail-preview.html
+          git diff --cached --quiet && exit 0
+          git commit -m "수집 결과"
+          for i in 1 2 3; do
+            git push origin data && exit 0
+            sleep 5; git pull --rebase origin data
+          done
+          exit 1
