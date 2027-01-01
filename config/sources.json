@@ -1,0 +1,309 @@
+{
+  "sources": [
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 드론",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=%EB%93%9C%EB%A1%A0&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 무인비행장치",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=%EB%AC%B4%EC%9D%B8%EB%B9%84%ED%96%89%EC%9E%A5%EC%B9%98&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 UAM",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=UAM+OR+%EB%8F%84%EC%8B%AC%ED%95%AD%EA%B3%B5%EA%B5%90%ED%86%B5&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 드론 자격·조종자",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=%EB%93%9C%EB%A1%A0+%EC%9E%90%EA%B2%A9+OR+%EB%93%9C%EB%A1%A0+%EC%A1%B0%EC%A2%85%EC%9E%90&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 국토교통부 드론",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80+%EB%93%9C%EB%A1%A0&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "구글뉴스 대구경북 드론",
+      "kind": "rss",
+      "url": "https://news.google.com/rss/search?q=%28%EB%8C%80%EA%B5%AC+OR+%EA%B2%BD%EB%B6%81%29+%EB%93%9C%EB%A1%A0&hl=ko&gl=KR&ceid=KR:ko"
+    },
+    {
+      "group": "뉴스",
+      "name": "연합뉴스 전체",
+      "kind": "rss",
+      "url": "https://www.yna.co.kr/rss/news.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "뉴시스 속보",
+      "kind": "rss",
+      "url": "https://www.newsis.com/RSS/sokbo.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "매일신문",
+      "kind": "rss",
+      "url": "https://www.imaeil.com/rss"
+    },
+    {
+      "group": "뉴스",
+      "name": "대구일보",
+      "kind": "rss",
+      "url": "https://cdn.idaegu.com/rss/gns_allArticle.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "경북일보",
+      "kind": "rss",
+      "url": "https://cdn.kyongbuk.co.kr/rss/gns_allArticle.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "대구신문",
+      "kind": "rss",
+      "url": "https://cdn.idaegu.co.kr/rss/gn_rss_allArticle.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "경북도민일보",
+      "kind": "rss",
+      "url": "https://cdn.hidomin.com/rss/gn_rss_allArticle.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "경북신문",
+      "kind": "rss",
+      "url": "https://www.kbsm.net/rss/rss.php"
+    },
+    {
+      "group": "뉴스",
+      "name": "대경일보",
+      "kind": "rss",
+      "url": "https://www.dkilbo.com/rss/allArticle.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "경상매일신문",
+      "kind": "rss",
+      "url": "https://www.ksmnews.co.kr/rss/rss.php"
+    },
+    {
+      "group": "뉴스",
+      "name": "데일리대구경북뉴스",
+      "kind": "rss",
+      "url": "https://www.dailydgnews.com/data/rss/news.xml"
+    },
+    {
+      "group": "뉴스",
+      "name": "브레이크뉴스 대구경북",
+      "kind": "rss",
+      "url": "http://dk.breaknews.com/rss/rss_news.php"
+    },
+    {
+      "group": "구인",
+      "name": "고용24 채용정보 API (키 없이 도달 확인)",
+      "kind": "api",
+      "url": "https://www.work24.go.kr/cm/openApi/call/wk/callOpenApiSvcInfo210L01.do?callTp=L&returnType=XML&startPage=1&display=1",
+      "expect": "authKey"
+    },
+    {
+      "group": "구인",
+      "name": "고용24 오픈API 안내",
+      "kind": "html",
+      "url": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?fullApiSvcId=000000000000000000000000000065%5E000000000000000000000000000067"
+    },
+    {
+      "group": "구인",
+      "name": "사람인 오픈API (키 없이 도달 확인)",
+      "kind": "api",
+      "url": "https://oapi.saramin.co.kr/job-search?keywords=%EB%93%9C%EB%A1%A0&count=1",
+      "expect": "access-key"
+    },
+    {
+      "group": "구인",
+      "name": "사람인 API 가이드",
+      "kind": "html",
+      "url": "https://oapi.saramin.co.kr/guide/job-search"
+    },
+    {
+      "group": "구인",
+      "name": "잡코리아 API 안내 (참고)",
+      "kind": "html",
+      "url": "https://www.jobkorea.co.kr/service/api"
+    },
+    {
+      "group": "자격시험",
+      "name": "TS국가자격시험 항공자격",
+      "kind": "html",
+      "url": "https://lic.kotsa.or.kr/airtest/html.do?menu_idx=101"
+    },
+    {
+      "group": "자격시험",
+      "name": "TS국가자격시험 항공자격 공지사항",
+      "kind": "html",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/index.do?menu_idx=9&manage_idx=10",
+      "expect": "작성일"
+    },
+    {
+      "group": "자격시험",
+      "name": "TS국가자격시험 항공자격 자료실",
+      "kind": "html",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/index.do?menu_idx=58&manage_idx=18",
+      "expect": "작성일"
+    },
+    {
+      "group": "자격시험",
+      "name": "TS국가자격시험 공지 글 (확인된 주소)",
+      "kind": "html",
+      "url": "https://lic.kotsa.or.kr/tsportal/board/view.do?menu_idx=9&manage_idx=10&board_idx=1157&viewPage=1"
+    },
+    {
+      "group": "자격시험",
+      "name": "교통안전공단 드론 조종자 증명 안내",
+      "kind": "html",
+      "url": "https://main.kotsa.or.kr/portal/contents.do?menuCode=02020200"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 보도자료 RSS",
+      "kind": "rss",
+      "url": "https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=NEWS"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 공지사항 RSS",
+      "kind": "rss",
+      "url": "https://www.molit.go.kr/dev/board/board_rss.jsp?rss_id=N01_B"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 RSS 안내 페이지",
+      "kind": "html",
+      "url": "https://www.molit.go.kr/USR/p_etc_rsssvc/m_123/ers.jsp"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 입법예고 목록",
+      "kind": "html",
+      "url": "https://www.molit.go.kr/broa/USR/law/m_11967/lst.jsp",
+      "expect": "예고기간"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 입법예고 글 (확인된 주소)",
+      "kind": "html",
+      "url": "https://www.molit.go.kr/broa/USR/law/m_11967/dtl.jsp?r_id=8981"
+    },
+    {
+      "group": "국토교통부",
+      "name": "국토부 훈령·지침·고시 목록",
+      "kind": "html",
+      "url": "https://www.molit.go.kr/atmo/USR/I0204/m_36524/lst.jsp",
+      "expect": "게시물"
+    },
+    {
+      "group": "국토교통부",
+      "name": "뉴스와이어 국토부 보도자료",
+      "kind": "html",
+      "url": "https://www.newswire.co.kr/?md=A10&act=article&no=3913"
+    },
+    {
+      "group": "항공안전기술원",
+      "name": "항공안전기술원 기술원 뉴스",
+      "kind": "html",
+      "url": "https://www.kiast.or.kr/kr/cop/bbs/BBSMSTR_000000000001/selectBoardList.do",
+      "expect": "등록일"
+    },
+    {
+      "group": "항공안전기술원",
+      "name": "KIAST 드론산업실태조사 자료실",
+      "kind": "html",
+      "url": "https://www.kiast.or.kr/kr/sub02_06_04.do"
+    },
+    {
+      "group": "항공안전기술원",
+      "name": "뉴스와이어 KIAST 보도자료",
+      "kind": "html",
+      "url": "https://www.newswire.co.kr/?md=A10&act=article&no=31181"
+    },
+    {
+      "group": "드론정보포털",
+      "name": "드론정보포털 첫 화면",
+      "kind": "html",
+      "url": "https://droneportal.or.kr/"
+    },
+    {
+      "group": "드론정보포털",
+      "name": "드론정보포털 공지사항",
+      "kind": "html",
+      "url": "https://droneportal.or.kr/main/web/bbs/notice/list",
+      "expect": "작성일"
+    },
+    {
+      "group": "드론정보포털",
+      "name": "드론정보포털 사업공고",
+      "kind": "html",
+      "url": "https://droneportal.or.kr/main/web/bbs/project_notice/list",
+      "expect": "작성일"
+    },
+    {
+      "group": "드론정보포털",
+      "name": "드론정보포털 드론구인",
+      "kind": "html",
+      "url": "https://droneportal.or.kr/main/web/drone/empmnInfo/list",
+      "expect": "마감일"
+    },
+    {
+      "group": "드론정보포털",
+      "name": "드론 원스톱 민원서비스 첫 화면",
+      "kind": "html",
+      "url": "https://drone.onestop.go.kr/"
+    },
+    {
+      "group": "공공데이터",
+      "name": "공공데이터포털 첫 화면",
+      "kind": "html",
+      "url": "https://www.data.go.kr/"
+    },
+    {
+      "group": "공공데이터",
+      "name": "기업마당 첫 화면",
+      "kind": "html",
+      "url": "https://www.bizinfo.go.kr/"
+    },
+    {
+      "group": "발송",
+      "name": "BAND Open API (토큰 없이 도달 확인)",
+      "kind": "api",
+      "url": "https://openapi.band.us/v2.1/bands",
+      "expect": "result_code"
+    },
+    {
+      "group": "발송",
+      "name": "Gmail SMTP 465",
+      "kind": "tcp",
+      "url": "smtp.gmail.com:465"
+    },
+    {
+      "group": "발송",
+      "name": "네이버 SMTP 465",
+      "kind": "tcp",
+      "url": "smtp.naver.com:465"
+    },
+    {
+      "group": "발송",
+      "name": "텔레그램 API",
+      "kind": "api",
+      "url": "https://api.telegram.org/"
+    }
+  ]
+}

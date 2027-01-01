@@ -1,0 +1,55 @@
+name: 접속 테스트
+
+# 정보원이 GitHub Actions에서 열리는지 확인한다. 키·토큰은 쓰지 않는다.
+# 결과: 실행 화면의 요약 표 + data 브랜치의 access-test.md / access-test.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config/sources.json
+      - scripts/access_test.py
+      - .github/workflows/access-test.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/access_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: access-test
+          path: out/
+      - name: data 브랜치에 결과 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin data >/dev/null; then
+            git fetch --depth 1 origin data
+            git worktree add -B data ../data origin/data
+          else
+            git worktree add --detach ../data
+            git -C ../data checkout --orphan data
+            git -C ../data rm -rfq .
+          fi
+          cp out/access-test.* ../data/
+          cd ../data
+          git add access-test.md access-test.json
+          git commit -m "접속 테스트 결과"
+          for i in 1 2 3; do
+            git push origin data && exit 0
+            sleep 5; git pull --rebase origin data
+          done
+          exit 1
