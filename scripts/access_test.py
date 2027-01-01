@@ -1,5 +1,6 @@
 """정보원 접속 테스트. 표준 라이브러리만 쓰고, 키·토큰은 쓰지 않는다."""
 import html
+import http.cookiejar
 import json
 import os
 import re
@@ -38,12 +39,18 @@ def fetch(url):
     """HTTP 오류 응답도 본문까지 돌려준다(API는 키가 없으면 오류로 답하므로)."""
     req = urllib.request.Request(url, headers={
         "User-Agent": UA, "Accept": "*/*", "Accept-Language": "ko-KR,ko;q=0.9"})
+    # 쿠키를 심고 같은 주소로 되돌려 보내는 사이트(국토부)가 있어 요청마다 쿠키를 유지한다.
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     try:
-        r = urllib.request.urlopen(req, timeout=TIMEOUT)
+        r = opener.open(req, timeout=TIMEOUT)
     except urllib.error.HTTPError as e:
         r = e
     with r:
-        return r.getcode(), r.read(40_000_000), r.headers.get("Content-Type", "")
+        code = r.getcode()
+        if 300 <= code < 400:
+            print(f"[이동 응답] {url} -> {r.headers.get('Location')} / 쿠키 심음: {bool(r.headers.get('Set-Cookie'))}")
+        return code, r.read(40_000_000), r.headers.get("Content-Type", "")
 
 
 def reason(e):
@@ -61,7 +68,7 @@ def inspect(src, code, body, ctype, out):
     kind, expect = src["kind"], src.get("expect")
     if kind == "rss":
         if code != 200:
-            return "fail", f"HTTP {code}"
+            return "fail", f"HTTP {code}" + (" (이동 반복)" if 300 <= code < 400 else "")
         try:
             items = [x for x in ET.fromstring(body).iter() if x.tag.split("}")[-1] in ("item", "entry")]
         except ET.ParseError as e:
@@ -76,7 +83,7 @@ def inspect(src, code, body, ctype, out):
         out["samples"] = [clean(text)[:200]]
         return ("ok", "서버 응답 확인(키 필요)") if found else ("check", f"HTTP {code}, 예상과 다른 응답")
     if code != 200:
-        return "fail", f"HTTP {code}"
+        return "fail", f"HTTP {code}" + (" (이동 반복)" if 300 <= code < 400 else "")
     links = [clean(x) for x in re.findall(r"<a\b[^>]*>(.*?)</a>", text, re.S | re.I)]
     links = [x for x in dict.fromkeys(links) if len(re.findall("[가-힣]", x)) >= 8]
     out.update(links=len(links), samples=sorted(links, key=len, reverse=True)[:5])

@@ -303,7 +303,8 @@
       "group": "발송",
       "name": "텔레그램 API",
       "kind": "api",
-      "url": "https://api.telegram.org/"
+      "url": "https://api.telegram.org/",
+      "expect": "Bots"
     }
   ]
 }
