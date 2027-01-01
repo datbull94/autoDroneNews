@@ -4,6 +4,11 @@ name: 메일 시험
 # 코드가 바뀌었을 때(push): 수집과 미리보기만 하고 메일은 보내지 않는다.
 on:
   workflow_dispatch:
+    inputs:
+      run:
+        description: "앱에 있는 회차를 다시 보내기 (예: 2027-01-01-am, 비우면 새로 수집)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -34,7 +39,13 @@ jobs:
           mkdir -p out
           git fetch --depth 1 origin data
           git show FETCH_HEAD:cache.json > /tmp/cache.json 2>/dev/null || rm -f /tmp/cache.json
+      - name: 지난 회차 불러오기
+        if: inputs.run
+        env:
+          RUN: ${{ inputs.run }}
+        run: git show "FETCH_HEAD:mail/$RUN.json" > out/digest.json
       - name: 수집
+        if: ${{ !inputs.run }}
         env:
           CACHE_FILE: /tmp/cache.json
         run: python scripts/collect.py
@@ -49,7 +60,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/mailer.py --send --prefix "[시험] "
       - name: data 브랜치에 결과 저장
-        if: always() && hashFiles('out/digest.json') != ''
+        if: always() && !inputs.run && hashFiles('out/digest.json') != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

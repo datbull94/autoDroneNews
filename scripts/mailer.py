@@ -68,7 +68,7 @@ def build(d):
     button = (f'<tr><td align="center" style="padding:4px 0 16px;"><a href="{e(app)}" style="display:inline-block;padding:13px 22px;'
               f'border-radius:10px;background:{ACCENT};color:#fff;text-decoration:none;font-size:15px;font-weight:700;">'
               f'골라서 밴드용으로 복사하기</a></td></tr>') if app and bands else ""
-    bad = [s["name"] + ("(지난 결과로 대신함)" if s.get("cachedAt") else "") for s in d["status"] if not s["ok"]]
+    bad = [s["name"] + ("(지난 결과로 대신함)" if s.get("cachedAt") else "") for s in d.get("status", []) if not s["ok"]]
     warn = f"이번에 읽지 못한 곳: {', '.join(bad)}<br>" if bad else ""
     body = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;background:#eef2f6;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1d1f22;">
