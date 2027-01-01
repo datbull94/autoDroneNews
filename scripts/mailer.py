@@ -56,7 +56,7 @@ def build(d):
     paste = "".join(
         f'<div style="font-size:13px;font-weight:700;margin:14px 0 6px;">{e(l)}</div><div style="background:#f4f6f9;border-radius:8px;'
         f'padding:12px;font-size:13px;line-height:1.6;word-break:break-all;">{e(b).replace(chr(10), "<br>")}</div>' for l, b in bands)
-    bad = [s["name"] for s in d["status"] if not s["ok"]]
+    bad = [s["name"] + ("(지난 결과로 대신함)" if s.get("cachedAt") else "") for s in d["status"] if not s["ok"]]
     warn = f"이번에 읽지 못한 곳: {', '.join(bad)}<br>" if bad else ""
     body = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;background:#eef2f6;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1d1f22;">
@@ -76,6 +76,12 @@ def send(subject, body, text):
     missing = [k for k, v in env.items() if not v]
     if missing:
         return f"Secrets가 비어 있습니다: {', '.join(missing)}"
+    pw = "".join(env["GMAIL_APP_PASSWORD"].split())
+    if "@" not in env["GMAIL_USER"]:
+        return "GMAIL_USER에는 @gmail.com까지 포함한 전체 주소를 넣으세요."
+    if not (len(pw) == 16 and pw.isascii() and pw.isalpha()):
+        return ("GMAIL_APP_PASSWORD가 앱 비밀번호 형식(영문 16자리)이 아닙니다. 구글 로그인 비밀번호로는 보낼 수 없습니다. "
+                "https://myaccount.google.com/apppasswords 에서 발급한 값으로 바꾸세요.")
     to = [x.strip() for x in env["EMAIL_TO"].split(",") if x.strip()]
     msg = EmailMessage()
     msg["Subject"], msg["From"] = subject, formataddr((NAME, env["GMAIL_USER"]))
@@ -86,7 +92,7 @@ def send(subject, body, text):
     msg.add_alternative(body, subtype="html")
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-            s.login(env["GMAIL_USER"], "".join(env["GMAIL_APP_PASSWORD"].split()))
+            s.login(env["GMAIL_USER"], pw)
             s.send_message(msg)
     except smtplib.SMTPAuthenticationError:
         return "Gmail 로그인 실패: GMAIL_USER와 GMAIL_APP_PASSWORD를 확인하세요(일반 비밀번호가 아니라 앱 비밀번호 16자리)."

@@ -12,7 +12,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
 
 
-def http_get(url, timeout=20, tries=3):
+def http_get(url, timeout=20, tries=2):
     """쿠키를 유지하며 연다(국토부는 쿠키가 없으면 이동 응답만 반복한다)."""
     for n in range(tries):
         opener = urllib.request.build_opener(

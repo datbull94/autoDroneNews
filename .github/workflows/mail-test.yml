@@ -29,7 +29,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 지난 수집 결과 가져오기
+        run: |
+          mkdir -p out
+          git fetch --depth 1 origin data
+          git show FETCH_HEAD:cache.json > /tmp/cache.json 2>/dev/null || rm -f /tmp/cache.json
       - name: 수집
+        env:
+          CACHE_FILE: /tmp/cache.json
         run: python scripts/collect.py
       - name: 메일 미리보기 만들기
         run: python scripts/mailer.py
@@ -47,9 +54,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth 1 origin data
           git worktree add -B data ../data origin/data
-          cp out/digest.json out/mail-preview.html ../data/
+          cp out/digest.json out/cache.json out/mail-preview.html ../data/
           cd ../data
-          git add digest.json mail-preview.html
+          git add digest.json cache.json mail-preview.html
           git diff --cached --quiet && exit 0
           git commit -m "수집 결과"
           for i in 1 2 3; do

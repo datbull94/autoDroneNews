@@ -5,6 +5,7 @@ import re
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 
@@ -19,16 +20,34 @@ MOLIT = "https://www.molit.go.kr/"
 status = []
 
 
-def guarded(name, fn):
-    """한 정보원이 실패해도 나머지는 계속한다. 읽은 글이 0건이면 구조 변경으로 보고 표시한다."""
+cache = {}  # 정보원별 지난 성공 결과. 정부 사이트가 가끔 접속을 막아도 공지가 빠지지 않게 쓴다.
+CACHE_FILE = os.environ.get("CACHE_FILE", "out/cache.json")
+
+
+def guarded(name, fn, kind=None):
+    """한 정보원이 실패해도 나머지는 계속한다. kind 를 주면 실패 때 지난 성공 결과를 대신 쓴다."""
     try:
         read, items = fn()
-        status.append({"name": name, "ok": read > 0, "read": read, "kept": len(items),
-                       "error": None if read else "읽은 글 0건"})
-        return items
+        error = None if read else "읽은 글 0건"  # 0건이면 사이트 구조가 바뀐 것으로 본다
     except Exception as e:
-        status.append({"name": name, "ok": False, "read": 0, "kept": 0, "error": type(e).__name__})
-        return []
+        read, items, error = 0, [], type(e).__name__
+    st = {"name": name, "ok": error is None, "read": read, "kept": len(items), "error": error}
+    if kind and error is None:
+        cache[name] = {"at": NOW.isoformat(timespec="minutes"), "items": items}
+    elif kind and name in cache:
+        since = (NOW - timedelta(days=CFG["days"][kind])).strftime("%Y-%m-%d")
+        today = NOW.strftime("%Y-%m-%d")
+        items = [x for x in cache[name]["items"]
+                 if (x.get("deadline") or today) >= today and (x["date"] >= since or x.get("deadline"))]
+        st.update(kept=len(items), cachedAt=cache[name]["at"])
+    status.append(st)
+    return items
+
+
+def together(tasks):
+    """여러 정보원을 동시에 읽어 순서대로 합친다."""
+    with ThreadPoolExecutor(6) as ex:
+        return [x for r in ex.map(lambda t: guarded(*t), tasks) for x in r]
 
 
 def recent(date, kind):
@@ -93,17 +112,21 @@ def news_feed(url, google):
     return fn
 
 
+def local_feed(s):
+    def fn():
+        read, keep = news_feed(s["url"], False)()
+        for x in keep:
+            x["source"] = x["source"] or s["name"].split()[0]
+        return read, keep
+    return fn
+
+
 def news():
-    found = []
-    for q in CFG["google_news_queries"]:
-        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-            {"q": f"{q} when:1d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
-        found += guarded(f"구글뉴스 {q}", news_feed(url, True))
-    for s in json.load(open("config/sources.json", encoding="utf-8"))["sources"]:
-        if s["group"] == "뉴스" and "news.google" not in s["url"]:
-            for x in guarded(s["name"], news_feed(s["url"], False)):
-                x["source"] = x["source"] or s["name"].split()[0]
-                found.append(x)
+    tasks = [(f"구글뉴스 {q}", news_feed("https://news.google.com/rss/search?" + urllib.parse.urlencode(
+        {"q": f"{q} when:1d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"}), True)) for q in CFG["google_news_queries"]]
+    tasks += [(s["name"], local_feed(s)) for s in json.load(open("config/sources.json", encoding="utf-8"))["sources"]
+              if s["group"] == "뉴스" and "news.google" not in s["url"]]
+    found = together(tasks)
     groups = []
     for x in sorted(found, key=lambda x: x["date"], reverse=True):
         g = next((g for g in groups if same(g[0]["title"], x["title"])), None)
@@ -181,35 +204,43 @@ def newest(items, kind):
 
 
 def main():
+    if os.path.exists(CACHE_FILE):
+        cache.update(json.load(open(CACHE_FILE, encoding="utf-8")))
     top, total = news()
-    jobs = [x for cp in (1, 2) for x in guarded(f"드론정보포털 구인 {cp}쪽", jobs_page(cp))]
+    jobs = together([(f"드론정보포털 구인 {cp}쪽", jobs_page(cp), "jobs") for cp in (1, 2)])
 
     def exam_title(t):  # 조종사·정비사 등 유인기 전용 공지는 뺀다
         return hit(["드론", "초경량"], t) or not t.startswith("[항공")
-    exam = guarded("자격시험 공지사항", board(LIC + "menu_idx=9&manage_idx=10", "교통안전공단 공지", "exam", exam_title))
-    exam += guarded("자격시험 자료실", board(LIC + "menu_idx=58&manage_idx=18", "교통안전공단 자료실", "exam",
-                                       lambda t: hit(["드론", "초경량"], t)))
+
+    def drone_only(t):
+        return hit(["드론", "초경량"], t)
 
     def is_open(t):
         return not hit(CFG["exclude_notice_words"], t)
-    gov = guarded("드론정보포털 공지", board(PORTAL + "bbs/notice/list", "드론정보포털", "gov", is_open, True))
-    gov += guarded("드론정보포털 사업공고", board(PORTAL + "bbs/project_notice/list", "드론정보포털 사업공고", "gov", is_open, True))
-    gov += guarded("국토부 입법예고", law)
-    gov += guarded("국토부 보도자료", gov_rss(MOLIT + "dev/board/board_rss.jsp?rss_id=NEWS", "국토교통부 보도자료"))
-    gov += guarded("국토부 공지사항", gov_rss(MOLIT + "dev/board/board_rss.jsp?rss_id=N01_B", "국토교통부 공지"))
-    gov += guarded("항공안전기술원 보도자료", gov_rss(
-        "https://www.newswire.co.kr/companyNews?content=rss&no=31181", "항공안전기술원"))
+    exam = together([
+        ("자격시험 공지사항", board(LIC + "menu_idx=9&manage_idx=10", "교통안전공단 공지", "exam", exam_title), "exam"),
+        ("자격시험 자료실", board(LIC + "menu_idx=58&manage_idx=18", "교통안전공단 자료실", "exam", drone_only), "exam")])
+    gov = together([
+        ("드론정보포털 공지", board(PORTAL + "bbs/notice/list", "드론정보포털", "gov", is_open, True), "gov"),
+        ("드론정보포털 사업공고", board(PORTAL + "bbs/project_notice/list", "드론정보포털 사업공고", "gov", is_open, True), "gov"),
+        ("국토부 입법예고", law, "gov"),
+        ("국토부 보도자료", gov_rss(MOLIT + "dev/board/board_rss.jsp?rss_id=NEWS", "국토교통부 보도자료"), "gov"),
+        ("국토부 공지사항", gov_rss(MOLIT + "dev/board/board_rss.jsp?rss_id=N01_B", "국토교통부 공지"), "gov"),
+        ("항공안전기술원 보도자료", gov_rss(
+            "https://www.newswire.co.kr/companyNews?content=rss&no=31181", "항공안전기술원"), "gov")])
+    os.makedirs("out", exist_ok=True)
+    json.dump(cache, open("out/cache.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     d = {"collectedAt": NOW.isoformat(timespec="seconds"), "news": top, "newsTotal": total,
          "jobs": newest(jobs, "jobs"), "exam": newest(exam, "exam"), "gov": newest(gov, "gov"), "status": status}
     for k in ("news", "jobs", "exam", "gov"):
         for x in d[k]:
             x.pop("_t")
-    os.makedirs("out", exist_ok=True)
     json.dump(d, open("out/digest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print({k: len(d[k]) for k in ("news", "jobs", "exam", "gov")}, "뉴스 묶음", total)
     for s in status:
-        print("✅" if s["ok"] else "❌", s["name"], f"읽음 {s['read']} / 고름 {s['kept']}", s["error"] or "")
+        print("✅" if s["ok"] else "❌", s["name"], f"읽음 {s['read']} / 고름 {s['kept']}", s["error"] or "",
+              f"→ {s['cachedAt']} 결과 사용" if s.get("cachedAt") else "")
     if not any(s["ok"] for s in status):
         sys.exit("모든 정보원이 실패했습니다.")
 
