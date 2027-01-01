@@ -38,6 +38,14 @@ def band_text(k, label, items, when):
     return "\n".join(lines + ([NOTICE] if k != "news" else [])).strip()
 
 
+def app_link(d):
+    """골라 담기 앱 주소. 저장소 변수 SITE_URL 이 없으면 링크를 넣지 않는다."""
+    site = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if not site:
+        return ""
+    return (site if "://" in site else "https://" + site) + (f"/?run={d['run']}" if d.get("run") else "/")
+
+
 def build(d):
     t = datetime.fromisoformat(d["collectedAt"])
     when = f"{t.month}월 {t.day}일({'월화수목금토일'[t.weekday()]})" + {"am": " 오전", "pm": " 오후"}.get(d.get("slot"), "")
@@ -56,6 +64,10 @@ def build(d):
     paste = "".join(
         f'<div style="font-size:13px;font-weight:700;margin:14px 0 6px;">{e(l)}</div><div style="background:#f4f6f9;border-radius:8px;'
         f'padding:12px;font-size:13px;line-height:1.6;word-break:break-all;">{e(b).replace(chr(10), "<br>")}</div>' for l, b in bands)
+    app = app_link(d)
+    button = (f'<tr><td align="center" style="padding:4px 0 16px;"><a href="{e(app)}" style="display:inline-block;padding:13px 22px;'
+              f'border-radius:10px;background:{ACCENT};color:#fff;text-decoration:none;font-size:15px;font-weight:700;">'
+              f'골라서 밴드용으로 복사하기</a></td></tr>') if app and bands else ""
     bad = [s["name"] + ("(지난 결과로 대신함)" if s.get("cachedAt") else "") for s in d["status"] if not s["ok"]]
     warn = f"이번에 읽지 못한 곳: {', '.join(bad)}<br>" if bad else ""
     body = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -66,9 +78,12 @@ def build(d):
 {''.join(parts)}
 <tr><td {box}><div style="font-size:14px;font-weight:700;color:{ACCENT};">밴드 붙여넣기용</div>
 <div style="font-size:13px;color:#6b6f76;margin-top:4px;">상자 안 글을 그대로 복사해 밴드에 붙여넣으세요.</div>{paste}</td></tr>
+<tr><td style="height:14px;"></td></tr>
+{button}
 <tr><td style="font-size:12px;color:#6b6f76;line-height:1.7;padding-top:12px;">{warn}{NOTICE} 기사 저작권은 각 언론사에 있습니다.</td></tr>
 </table></td></tr></table></body></html>"""
-    return subject, body, "\n\n----------\n\n".join(b for _, b in bands) or "새 소식이 없습니다."
+    text = "\n\n----------\n\n".join(b for _, b in bands) or "새 소식이 없습니다."
+    return subject, body, text + (f"\n\n골라서 복사하기: {app}" if button else "")
 
 
 def send(subject, body, text):

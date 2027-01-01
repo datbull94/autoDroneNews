@@ -19,6 +19,7 @@ DATA = os.environ.get("DATA_DIR", "../data")
 SENT = f"{DATA}/state/sent.json"
 SLOTS = {"am": (7, 13, 8), "pm": (17, 24, 18)}  # 시작 시각, 끝 시각, 보낼 시각
 KEEP_DAYS = 120
+KEEP_RUNS = 28  # 앱에서 볼 수 있는 회차 수(2주)
 SETUP_ERRORS = ("Secrets", "GMAIL_", "Gmail 로그인", "받는 주소")  # 다시 해도 똑같은 오류
 
 
@@ -57,6 +58,31 @@ def collect():
     return f"종료 코드 {r.returncode}" if r.returncode else None
 
 
+def git(*args):
+    return subprocess.run(["git", "-C", DATA, *args], capture_output=True, text=True).returncode == 0
+
+
+def publish(d, run):
+    """골라 담기 앱이 읽을 내용을 메일보다 먼저 올린다. 실패해도 메일은 보낸다."""
+    folder = f"{DATA}/mail"
+    os.makedirs(folder, exist_ok=True)
+    with open(f"{folder}/{run}.json", "w", encoding="utf-8") as fp:
+        json.dump({k: v for k, v in d.items() if k != "status"}, fp, ensure_ascii=False, indent=1)
+    runs = sorted((f[:-5] for f in os.listdir(folder) if f != "index.json"), reverse=True)
+    for old in runs[KEEP_RUNS:]:
+        os.remove(f"{folder}/{old}.json")
+    with open(f"{folder}/index.json", "w", encoding="utf-8") as fp:
+        json.dump({"runs": runs[:KEEP_RUNS]}, fp)
+    git("add", "-A", "mail")
+    git("commit", "-qm", f"{run} 앱 내용")
+    for _ in range(4):
+        if git("push", "origin", "data"):
+            return print("앱 내용을 올렸습니다.")
+        time.sleep(5)
+        git("pull", "--rebase", "-X", "theirs", "origin", "data") or git("rebase", "--abort")
+    print("앱 내용을 올리지 못했습니다. 메일은 계속 보냅니다.")
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "true"
     t = now()
@@ -77,13 +103,14 @@ def main():
     if err:
         return f"수집 실패: {err}"
     d = json.load(open("out/digest.json", encoding="utf-8"))
-    d["slot"] = slot
+    d["slot"], d["run"] = slot, run
     subject, body, text = mailer.build(d)
     open("out/mail-preview.html", "w", encoding="utf-8").write(body)
     print(subject)
     if dry:
         print("연습 실행: 메일을 보내지 않고 기록도 남기지 않습니다.")
         return None
+    publish(d, run)
     wait_until(target)
     err = attempt("메일", lambda: mailer.send(subject, body, text))
     if err:

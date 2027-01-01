@@ -46,6 +46,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/mailer.py --send --prefix "[시험] "
       - name: data 브랜치에 결과 저장
         if: always() && hashFiles('out/digest.json') != ''

@@ -1,0 +1,12 @@
+[build]
+  publish = "site"
+  command = ""
+  # 화면 파일이 바뀐 커밋만 배포한다. 매일 바뀌는 내용은 data 브랜치에서 바로 읽으므로 배포가 필요 없다.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

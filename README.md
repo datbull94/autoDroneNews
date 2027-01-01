@@ -18,3 +18,8 @@ Secrets에 `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `EMAIL_TO`를 넣고 **Actions �
 - `정기 발송` 워크플로가 오전 8시·오후 6시에 보냅니다. 실패하면 그 자리에서 3번까지, 이후 예비 실행 3번이 다시 시도합니다.
 - 보낸 글은 `data` 브랜치의 `state/sent.json`에 기록하고 다시 보내지 않습니다. 시험 메일은 기록하지 않습니다.
 - 멈추려면 Actions → 정기 발송 → Disable workflow 를 누릅니다.
+
+## 골라 담기 앱
+
+`site/index.html`은 `data` 브랜치의 `mail/`을 읽어 보여 주고, 체크한 글만 밴드용으로 복사합니다. Netlify가 배포합니다.
+Settings → Secrets and variables → Actions → **Variables**에 `SITE_URL`(Netlify 주소)을 넣으면 메일에 버튼이 붙습니다.
