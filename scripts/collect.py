@@ -86,6 +86,7 @@ def news_feed(url, google):
                 x["title"] = x["title"][:-len(x["source"]) - 3].strip()
             t = x["title"]
             if (recent(x["date"], "news") and hit(CFG["drone_words"], t[:60])
+                    and x["source"] not in CFG["exclude_sources"]
                     and not match(CFG["exclude_title_patterns"], t) and not match(CFG["war_patterns"], t)):
                 keep.append(x)
         return read, keep
@@ -190,7 +191,7 @@ def main():
                                        lambda t: hit(["드론", "초경량"], t)))
 
     def is_open(t):
-        return "접수 마감" not in t
+        return not hit(CFG["exclude_notice_words"], t)
     gov = guarded("드론정보포털 공지", board(PORTAL + "bbs/notice/list", "드론정보포털", "gov", is_open, True))
     gov += guarded("드론정보포털 사업공고", board(PORTAL + "bbs/project_notice/list", "드론정보포털 사업공고", "gov", is_open, True))
     gov += guarded("국토부 입법예고", law)
